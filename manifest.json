@@ -1,0 +1,20 @@
+{
+  "name": "Perpol Forms",
+  "short_name": "Perpol Forms",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0614",
+  "theme_color": "#0b0614",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/d/1FRbQKHj_CLxbI3JsNB_vSI83SlVDp41x=s192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/d/1FRbQKHj_CLxbI3JsNB_vSI83SlVDp41x=s512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
