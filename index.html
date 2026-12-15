@@ -1,46 +1,372 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Perpol Forms</title>
-
-  <!-- Ícone da Tela de Início (iPhone) e do app web (Android) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1qg4QHeeyyXL-BeACccL_g3jb1Nn-1ogC=s180">
-  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1qg4QHeeyyXL-BeACccL_g3jb1Nn-1ogC=s192">
-  <link rel="manifest" href="manifest.json">
-
-  <!-- Abre em tela cheia quando adicionado à Tela de Início -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Perpol Forms">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b0614">
-
-  <style>
-    html, body { margin: 0; height: 100%; background: #0b0614; overflow: hidden; }
-    iframe {
-      position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
-      padding-top: env(safe-area-inset-top);
-      box-sizing: border-box;
-      background: #0b0614;
-    }
-  </style>
+<base target="_blank">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perpol Forms</title>
+<link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1qg4QHeeyyXL-BeACccL_g3jb1Nn-1ogC=s180">
+<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1qg4QHeeyyXL-BeACccL_g3jb1Nn-1ogC=s192">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Perpol Forms">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07040F">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Michroma&display=swap">
+<style>
+:root{
+  --bg:#07040F; --card:#110B1F; --card2:#170F2A;
+  --line:rgba(255,255,255,.09); --line2:rgba(185,140,255,.30);
+  --ink:#F5F2FF; --muted:#A79FBD; --dim:#7D7598;
+  --violet:#9D4DFF; --purple:#7A1FF0; --lilac:#D7C4FF; --err:#FF9EC4; --ok:#9BE8C0; --amber:#F5C77A;
+  --display:'Sora','Segoe UI',Arial,sans-serif;
+  --sans:'Manrope','Segoe UI',system-ui,sans-serif;
+  --mono:'Michroma','Eurostile','Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden; min-height:100vh}
+.glow{position:fixed; left:50%; top:-40vh; width:min(1200px,160vw); aspect-ratio:1; transform:translateX(-50%); background:radial-gradient(closest-side, rgba(122,31,240,.22), rgba(122,31,240,.05) 55%, transparent); pointer-events:none; z-index:0}
+:focus-visible{outline:2px solid var(--violet); outline-offset:3px}
+button,input,textarea{font:inherit}
+.top{position:sticky; top:0; z-index:50; background:rgba(7,4,15,.9); border-bottom:1px solid var(--line); backdrop-filter:blur(10px)}
+.top .in{max-width:1100px; margin:0 auto; min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 20px}
+.top img{width:104px; height:auto; display:block}
+.top .r{display:flex; align-items:center; gap:14px}
+.tag{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.link{all:unset; cursor:pointer; color:var(--lilac); font-size:14px; font-weight:600}
+main{position:relative; z-index:2; max-width:1100px; margin:0 auto; padding:40px 20px 80px; display:flex; flex-direction:column; gap:24px}
+h1,h2,h3{font-family:var(--display); font-weight:600; margin:0; text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,44px); line-height:1.1; letter-spacing:-.015em}
+h1 em{font-style:normal; background:linear-gradient(100deg,#FFFFFF 10%, var(--lilac) 45%, var(--violet) 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sub{margin:0; color:var(--muted)}
+.head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.head > div{display:flex; flex-direction:column; gap:8px; min-width:0}
+.actions{display:flex; gap:10px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:999px; font-weight:600; font-size:15px; border:1px solid transparent; cursor:pointer; color:var(--ink); text-decoration:none; transition:transform .2s, background .2s, border-color .2s}
+.btn-p{background:linear-gradient(180deg,#A867FF,var(--purple)); color:#FFFFFF; box-shadow:0 0 0 1px rgba(255,255,255,.14) inset, 0 10px 30px -10px rgba(157,77,255,.75)}
+.btn-p:hover{transform:translateY(-1px)}
+.btn-g{background:rgba(255,255,255,.04); border-color:var(--line)}
+.btn-g:hover{border-color:var(--line2); background:rgba(157,77,255,.08)}
+.btn-d{background:transparent; border-color:rgba(255,158,196,.35); color:var(--err)}
+.btn[disabled]{opacity:.55; cursor:default; transform:none}
+input[type=text], input[type=password], input[type=search], textarea{width:100%; color:var(--ink); background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; padding:0 16px; font-size:17px}
+input[type=text], input[type=password], input[type=search]{min-height:54px}
+textarea{padding:14px 16px; line-height:1.5; resize:vertical; min-height:140px; font-size:16px}
+input::placeholder, textarea::placeholder{color:var(--dim)}
+input:focus-visible, textarea:focus-visible{outline:none; border-color:var(--violet); box-shadow:0 0 0 3px rgba(157,77,255,.18)}
+label.l{font-family:var(--display); font-weight:600; font-size:17px}
+.err{margin:0; color:var(--err); font-size:14px}
+.login{max-width:420px; margin:8vh auto 0; display:flex; flex-direction:column; gap:16px; padding:32px; border-radius:24px; background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line2)}
+.search{position:relative}
+.search svg{position:absolute; left:18px; top:50%; width:18px; height:18px; margin-top:-9px; color:var(--dim); pointer-events:none}
+.search input{padding-left:50px; border-radius:16px; min-height:58px}
+.count{font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin:0}
+.grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:14px}
+.client{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:10px; padding:22px; border-radius:20px; background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line); min-width:0; transition:border-color .2s, transform .2s, box-shadow .2s}
+.client:hover{border-color:var(--line2); transform:translateY(-2px); box-shadow:0 20px 40px -24px rgba(157,77,255,.7)}
+.client:focus-visible{outline:2px solid var(--violet); outline-offset:3px}
+.client.novo{border-color:var(--violet); box-shadow:0 0 0 1px var(--violet), 0 20px 50px -20px rgba(157,77,255,.9)}
+.client h3{font-size:19px; overflow-wrap:anywhere}
+.client .meta{color:var(--muted); font-size:14px}
+.when{font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+.st{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; width:fit-content}
+.st::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor}
+.st-aguardando{color:var(--amber); background:rgba(245,199,122,.12)}
+.st-novo{color:#fff; background:var(--purple)}
+.st-novo::before{animation:blink 1.4s ease-in-out infinite}
+.st-respondido{color:var(--ok); background:rgba(155,232,192,.12)}
+@keyframes blink{50%{opacity:.25}}
+.row{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+.empty{border:1px dashed var(--line2); border-radius:24px; padding:48px 24px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; background:rgba(157,77,255,.04)}
+.empty p{margin:0; color:var(--muted); max-width:46ch}
+.state{color:var(--muted); margin:0}
+.back{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:8px; color:var(--lilac); font-weight:600; font-size:15px; min-height:44px}
+.panel{display:flex; flex-direction:column; gap:18px; max-width:640px}
+.box{display:flex; flex-direction:column; gap:14px; padding:22px; border-radius:20px; background:var(--card); border:1px solid var(--line2)}
+.box p{margin:0; color:var(--muted)}
+.linkbox{font-family:var(--sans); font-size:15px!important; color:var(--lilac)!important}
+.detail{display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:24px; align-items:start}
+@media (max-width:880px){ .detail{grid-template-columns:minmax(0,1fr)} }
+.sheet{display:flex; flex-direction:column; border-top:1px solid var(--line)}
+.sheet section{display:flex; flex-direction:column; gap:14px; padding:24px 0; border-bottom:1px solid var(--line)}
+.sheet h2{font-size:18px}
+.sheet dl{margin:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px 24px}
+@media (max-width:600px){ .sheet dl{grid-template-columns:minmax(0,1fr)} }
+.sheet dl div.wide{grid-column:1/-1}
+.sheet dt{font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+.sheet dd{margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere}
+.side{position:sticky; top:84px; display:flex; flex-direction:column; gap:12px; padding:22px; border-radius:20px; background:var(--card); border:1px solid var(--line)}
+.side .btn{width:100%}
+.hint{margin:-4px 0 0; color:var(--dim); font-size:14px}
+.saved{margin:0; font-size:13px; color:var(--dim); min-height:1.3em}
+.saved.ok{color:var(--ok)}
+.divider{height:1px; background:var(--line); margin:4px 0}
+.confirm{display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:14px; border:1px solid rgba(255,158,196,.35); background:rgba(255,158,196,.06)}
+.confirm p{margin:0; font-size:14px}
+.confirm .actions .btn{flex:1; min-height:44px; padding:0 12px}
+.toast{position:fixed; z-index:80; left:50%; bottom:24px; transform:translate(-50%,140%); max-width:calc(100% - 32px); padding:12px 20px; border-radius:999px; background:rgba(23,15,42,.95); border:1px solid var(--line2); color:var(--ink); font-size:15px; font-weight:500; opacity:0; transition:transform .4s cubic-bezier(.2,.75,.15,1), opacity .3s}
+.toast.on{transform:translate(-50%,0); opacity:1}
+.view{animation:in .35s cubic-bezier(.2,.75,.15,1)}
+@keyframes in{from{opacity:.1; transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
+.wm{font-family:var(--mono,'Michroma',sans-serif); font-size:17px; letter-spacing:.2em; color:#fff; white-space:nowrap}.wm b{font-weight:400; color:#9D4DFF; text-shadow:0 0 12px rgba(157,77,255,.6)}
+.tipos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+@media (max-width:560px){ .tipos{grid-template-columns:minmax(0,1fr)} }
+.tipos input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.tipos label{display:flex; flex-direction:column; gap:4px; padding:16px 18px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03); cursor:pointer; transition:border-color .2s, background .2s}
+.tipos label b{font-family:var(--display); font-weight:600; font-size:17px; color:var(--ink)}
+.tipos label span{color:var(--muted); font-size:14px; line-height:1.4}
+.tipos input:checked + label{border-color:var(--violet); background:rgba(157,77,255,.16); box-shadow:0 0 0 1px var(--violet)}
+.tipos input:focus-visible + label{outline:2px solid var(--violet); outline-offset:2px}
+.tp{font-family:var(--mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--lilac)}
+html{background:#07040F}
+body{padding-top:env(safe-area-inset-top)}
+</style>
 </head>
 <body>
-  <iframe id="central"
-          allow="clipboard-write; camera; microphone; geolocation"
-          title="Perpol Forms"></iframe>
-  <script>
-    // A chave da Central NÃO fica aqui (repositório público).
-    // Ela vem do link salvo na Tela de Início: .../perpol-forms/?k=CHAVE
-    var BASE = 'https://script.google.com/macros/s/AKfycbzoUaeQu65-OU7eLgikgui96t0b4QJ79nPVd9O5MPA1tkkgS3YamkNjJGacFzTr6Ok6/exec';
-    var k = new URLSearchParams(location.search).get('k');
-    try {
-      if (k) localStorage.setItem('perpolFormsK', k);
-      else k = localStorage.getItem('perpolFormsK');
-    } catch (e) {}
-    document.getElementById('central').src = BASE + (k ? '?k=' + encodeURIComponent(k) : '');
-  </script>
+<div class="glow" aria-hidden="true"></div>
+<header class="top">
+  <div class="in">
+    <span class="wm" role="img" aria-label="Perpol">PERPO<b>L</b></span>
+    <div class="r"><span class="tag">Perpol Forms</span><button type="button" class="link" id="bSair" hidden>Sair</button></div>
+  </div>
+</header>
+<main>
+  <!-- Login -->
+  <form class="login view" id="vLogin" autocomplete="off">
+    <h2>Entrar na Perpol Forms</h2>
+    <label class="l" for="senha">Senha da equipe</label>
+    <input type="password" id="senha" autocomplete="current-password">
+    <p class="err" id="lErro" hidden>Senha incorreta.</p>
+    <button type="submit" class="btn btn-p" id="bEntrar">Entrar</button>
+  </form>
+  <!-- Lista -->
+  <div class="view" id="vLista" hidden>
+    <div style="display:flex; flex-direction:column; gap:24px">
+      <div class="head">
+        <div>
+          <h1>Seus briefings, <em>num só lugar.</em></h1>
+          <p class="sub">Gere um link, envie ao cliente e a resposta aparece aqui sozinha.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-g" id="bAtualizar">Atualizar</button>
+          <button type="button" class="btn btn-p" id="bNovo">+ Novo forms</button>
+        </div>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="busca" placeholder="Buscar por nome, cidade ou qualquer resposta" aria-label="Buscar">
+      </div>
+      <p class="count" id="count"></p>
+      <p class="state" id="state">Carregando…</p>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="vazio" hidden>
+        <h2>Nenhum forms ainda</h2>
+        <p>Clique em “Novo forms”, digite o nome do cliente e envie o link para ele. Quando ele responder, o briefing aparece aqui.</p>
+        <button type="button" class="btn btn-p" id="bNovo2">+ Criar o primeiro forms</button>
+      </div>
+    </div>
+  </div>
+  <!-- Novo forms -->
+  <div class="view" id="vNovo" hidden>
+    <div class="panel">
+      <button type="button" class="back" data-voltar>← Voltar</button>
+      <h1>Novo <em>forms</em></h1>
+      <div id="nPasso1" style="display:flex; flex-direction:column; gap:14px">
+        <span class="l">Qual briefing?</span>
+        <div class="tipos" role="radiogroup" aria-label="Tipo de briefing">
+          <input type="radio" name="nTipo" id="tA" value="assessoria" checked><label for="tA"><b>Assessoria</b><span>Novos clientes interessados na assessoria</span></label>
+          <input type="radio" name="nTipo" id="tS" value="social"><label for="tS"><b>Social media</b><span>Clientes que fecharam o pacote de social media</span></label>
+        </div>
+        <label class="l" for="nCliente">Nome do cliente</label>
+        <input type="text" id="nCliente" placeholder="Ex.: Fort Clean">
+        <p class="err" id="nErro" hidden></p>
+        <div class="actions"><button type="button" class="btn btn-p" id="bGerar">Gerar link</button></div>
+      </div>
+      <div class="box" id="nPasso2" hidden>
+        <p>Link de <b id="nNome" style="color:var(--ink)"></b>. Envie para o cliente:</p>
+        <input type="text" class="linkbox" id="nLink" readonly aria-label="Link do forms">
+        <div class="actions">
+          <button type="button" class="btn btn-p" id="bCopLink">Copiar link</button>
+          <a class="btn btn-g" id="bZap" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Ficha -->
+  <div class="view" id="vFicha" hidden>
+    <div style="display:flex; flex-direction:column; gap:20px">
+      <button type="button" class="back" data-voltar>← Todos os briefings</button>
+      <div class="head"><div><p class="when" id="fData"></p><h1 id="fNome"></h1><p class="sub" id="fSub"></p></div></div>
+      <div class="box" id="fEspera" hidden>
+        <p>Ainda aguardando o cliente responder. Se precisar, envie o link de novo:</p>
+        <input type="text" class="linkbox" id="fLink" readonly aria-label="Link do forms">
+        <div class="actions">
+          <button type="button" class="btn btn-p" id="bCopLink2">Copiar link</button>
+          <a class="btn btn-g" id="bZap2" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        </div>
+      </div>
+      <div class="detail">
+        <div class="sheet" id="fSheet"></div>
+        <aside class="side">
+          <a class="btn btn-p" id="bPdf" target="_blank" rel="noopener">Abrir PDF</a>
+          <p class="hint" id="pdfHint">Baixe e envie no Contexto do projeto quando o cliente fechar.</p>
+          <div class="divider"></div>
+          <label class="l" for="notas">Anotações da equipe</label>
+          <textarea id="notas"></textarea>
+          <p class="saved" id="salvo" role="status"></p>
+          <div class="divider"></div>
+          <button type="button" class="btn btn-d" id="bExcluir">Excluir</button>
+          <div class="confirm" id="confirma" hidden>
+            <p>Excluir este forms e as respostas? Não dá para desfazer.</p>
+            <div class="actions"><button type="button" class="btn btn-g" id="bNao">Cancelar</button><button type="button" class="btn btn-d" id="bSim">Excluir</button></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $ = id => document.getElementById(id);
+const views = {login:$('vLogin'), lista:$('vLista'), novo:$('vNovo'), ficha:$('vFicha')};
+// A chave NÃO fica aqui (site público): vem do link salvo (?k=) e fica guardada no aparelho.
+const API = 'https://script.google.com/macros/s/AKfycbzoUaeQu65-OU7eLgikgui96t0b4QJ79nPVd9O5MPA1tkkgS3YamkNjJGacFzTr6Ok6/exec';
+function chaveDoLink(){ let k = new URLSearchParams(location.search).get('k'); try { if (k) localStorage.setItem('perpolFormsK', k); else k = localStorage.getItem('perpolFormsK'); } catch(e){} return k || ''; }
+function cacheLista(){ try { return JSON.parse(localStorage.getItem('pf-lista') || 'null'); } catch(e){ return null; } }
+let senha = chaveDoLink(), inicial = cacheLista(), itens = [], atual = null, ultimoTotalNovos = -1;
+const TIPOS = {assessoria:'Assessoria', social:'Social media'};
+function ver(n){ Object.entries(views).forEach(([k,v]) => v.hidden = k !== n); window.scrollTo(0,0); }
+let tT; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove('on'),2600); }
+function esc(s){ return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){ return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+function dt(s){ return s ? new Date(s).toLocaleDateString('pt-BR') : ''; }
+async function call(fn, ...args){
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'erro');
+  return j.data;
+}
+async function copiar(txt, input){
+  try { await navigator.clipboard.writeText(txt); toast('Copiado'); }
+  catch(e){ if (input){ input.focus(); input.select(); } toast('Selecionado. Use Ctrl+C (ou segure e copie).'); }
+}
+function msgZap(nome, link){ return 'Olá' + (nome ? ', ' + nome : '') + '! Para começarmos do jeito certo, preencha nosso briefing. Leva uns 10 minutos:\n' + link; }
+$('vLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const s = $('senha').value; $('lErro').hidden = true; $('bEntrar').disabled = true;
+  try { await call('entrar', s); senha = s; try{ localStorage.setItem('perpolFormsK', s); }catch(e){} iniciar(); }
+  catch(err){ $('lErro').hidden = false; }
+  $('bEntrar').disabled = false;
+});
+function sair(){ senha = ''; try{ localStorage.removeItem('perpolFormsK'); localStorage.removeItem('pf-lista'); }catch(e){} $('bSair').hidden = true; ver('login'); }
+$('bSair').addEventListener('click', sair);
+function iniciar(){ ver('lista'); carregar(); }
+async function carregar(silencioso){
+  if (!silencioso){ $('state').hidden = false; $('state').textContent = 'Carregando…'; }
+  try {
+    if (inicial && !silencioso){ itens = inicial; inicial = null; $('state').hidden = true; ultimoTotalNovos = itens.filter(i => i.status === 'Novo briefing').length; render(); return carregar(true); }
+    itens = await call('listar', senha);
+    $('state').hidden = true;
+    const novos = itens.filter(i => i.status === 'Novo briefing').length;
+    if (silencioso && ultimoTotalNovos >= 0 && novos > ultimoTotalNovos) toast('Chegou briefing novo!');
+    ultimoTotalNovos = novos;
+    render();
+  } catch(e){
+    if (!silencioso){ $('state').textContent = 'Não foi possível carregar agora. Clique em Atualizar.'; }
+  }
+}
+function stInfo(i){
+  if (i.status === 'Novo briefing') return ['novo','Novo briefing'];
+  if (i.status === 'Respondido') return ['respondido','Respondido'];
+  return ['aguardando','Aguardando resposta'];
+}
+function render(){
+  try { localStorage.setItem('pf-lista', JSON.stringify(itens)); } catch(e){}
+  const q = norm($('busca').value.trim());
+  const lista = itens.filter(i => !q || norm(i.cliente + ' ' + JSON.stringify(i.dados || '') + ' ' + (i.notas || '')).includes(q));
+  $('grid').innerHTML = lista.map(i => {
+    const [c, t] = stInfo(i);
+    const d = i.dados || {};
+    return '<button type="button" class="client' + (c === 'novo' ? ' novo' : '') + '" data-id="' + esc(i.id) + '">' +
+      '<span class="row"><span class="st st-' + c + '">' + t + '</span><span class="when">' + dt(i.respondidoEm || i.criadoEm) + '</span></span>' +
+      '<span class="tp">' + (TIPOS[i.tipo] || 'Assessoria') + '</span>' +
+      '<h3>' + esc(d.empresa || i.cliente) + '</h3>' +
+      '<span class="meta">' + esc([d.cidade, d.responsavel].filter(Boolean).join(' · ') || 'Link enviado em ' + dt(i.criadoEm)) + '</span></button>';
+  }).join('') || (itens.length ? '<p class="state">Nada encontrado para “' + esc($('busca').value) + '”.</p>' : '');
+  $('count').textContent = itens.length ? (q ? lista.length + ' de ' + itens.length : itens.length) + (itens.length === 1 ? ' forms' : ' forms') : '';
+  $('vazio').hidden = itens.length !== 0;
+}
+$('busca').addEventListener('input', render);
+$('bAtualizar').addEventListener('click', () => carregar());
+$('grid').addEventListener('click', e => { const b = e.target.closest('.client'); if (b) abrir(b.dataset.id); });
+setInterval(() => { if (senha && !views.lista.hidden && !document.hidden) carregar(true); }, 60000);
+document.addEventListener('click', e => { if (e.target.closest('[data-voltar]')) { atual = null; ver('lista'); render(); } });
+function abrirNovo(){ $('tA').checked = true; $('nPasso1').hidden = false; $('nPasso2').hidden = true; $('nCliente').value = ''; $('nErro').hidden = true; ver('novo'); $('nCliente').focus(); }
+[$('bNovo'), $('bNovo2')].forEach(b => b.addEventListener('click', abrirNovo));
+$('bGerar').addEventListener('click', async () => {
+  const nome = $('nCliente').value.trim();
+  if (!nome){ $('nErro').hidden = false; $('nErro').textContent = 'Digite o nome do cliente.'; $('nCliente').focus(); return; }
+  $('bGerar').disabled = true; $('bGerar').textContent = 'Gerando…';
+  try {
+    const tipo = document.querySelector('input[name=nTipo]:checked').value;
+    const r = await call('novoForm', senha, nome, tipo);
+    $('nNome').textContent = nome; $('nLink').value = r.link;
+    $('bZap').href = 'https://wa.me/?text=' + encodeURIComponent(msgZap('', r.link));
+    $('nPasso1').hidden = true; $('nPasso2').hidden = false;
+    carregar(true);
+  } catch(e){ $('nErro').hidden = false; $('nErro').textContent = 'Não foi possível gerar o link. Tente de novo.'; }
+  $('bGerar').disabled = false; $('bGerar').textContent = 'Gerar link';
+});
+$('nCliente').addEventListener('keydown', e => { if (e.key === 'Enter') $('bGerar').click(); });
+$('bCopLink').addEventListener('click', () => copiar($('nLink').value, $('nLink')));
+$('bCopLink2').addEventListener('click', () => copiar($('fLink').value, $('fLink')));
+async function abrir(id){
+  atual = itens.find(i => i.id === id); if (!atual) return;
+  const d = atual.dados;
+  $('fNome').textContent = (d && d.empresa) || atual.cliente;
+  $('fData').textContent = (TIPOS[atual.tipo] || 'Assessoria') + ' · ' + (atual.respondidoEm ? 'Respondido em ' + dt(atual.respondidoEm) : 'Link criado em ' + dt(atual.criadoEm));
+  $('fSub').textContent = d ? [d.cidade, d.responsavel, d.whatsapp].filter(Boolean).join(' · ') : '';
+  $('fEspera').hidden = !!d;
+  document.querySelector('#vFicha .detail').hidden = !d;
+  $('confirma').hidden = true; $('salvo').textContent = '';
+  if (!d){
+    $('fLink').value = 'Carregando…';
+    call('linkDo', senha, atual.id).then(l => { $('fLink').value = l; $('bZap2').href = 'https://wa.me/?text=' + encodeURIComponent(msgZap('', l)); });
+  } else {
+    $('fSheet').innerHTML = d.secoes.filter(s => s.itens.length).map(s =>
+      '<section><h2>' + esc(s.titulo) + '</h2><dl>' + s.itens.map(i =>
+        '<div class="' + (String(i.valor).length > 60 ? 'wide' : '') + '"><dt>' + esc(i.rotulo) + '</dt><dd>' + esc(i.valor) + '</dd></div>').join('') + '</dl></section>').join('');
+    $('notas').value = atual.notas || '';
+    if (atual.pdf){ $('bPdf').href = atual.pdf; $('bPdf').hidden = false; $('pdfHint').textContent = 'Abre no Google Drive. Baixe e envie no Contexto do projeto quando o cliente fechar.'; }
+    else { $('bPdf').hidden = true; $('pdfHint').textContent = 'O PDF não foi gerado para este briefing.'; }
+    if (atual.status === 'Novo briefing'){ atual.status = 'Respondido'; call('marcarVisto', senha, atual.id).catch(() => {}); }
+  }
+  ver('ficha');
+}
+let nT;
+$('notas').addEventListener('input', () => {
+  $('salvo').className = 'saved'; $('salvo').textContent = 'Salvando…';
+  clearTimeout(nT); nT = setTimeout(async () => {
+    const v = $('notas').value, alvo = atual;
+    try { await call('salvarNotas', senha, alvo.id, v); alvo.notas = v; $('salvo').className = 'saved ok'; $('salvo').textContent = 'Anotações salvas'; }
+    catch(e){ $('salvo').textContent = 'Não foi possível salvar. Tente de novo.'; }
+  }, 800);
+});
+$('bExcluir').addEventListener('click', () => { $('confirma').hidden = false; });
+$('bNao').addEventListener('click', () => { $('confirma').hidden = true; });
+$('bSim').addEventListener('click', async () => {
+  try { await call('excluir', senha, atual.id); itens = itens.filter(i => i.id !== atual.id); atual = null; toast('Excluído'); ver('lista'); render(); }
+  catch(e){ toast('Não foi possível excluir agora.'); }
+});
+if (senha) iniciar(); else ver('login');
+</script>
 </body>
 </html>
