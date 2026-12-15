@@ -1,7 +1,6 @@
 {
   "name": "Perpol Forms",
   "short_name": "Perpol Forms",
-  "start_url": "./",
   "display": "standalone",
   "background_color": "#0b0614",
   "theme_color": "#0b0614",
