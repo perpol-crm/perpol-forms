@@ -28,8 +28,19 @@
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbzoUaeQu65-OU7eLgikgui96t0b4QJ79nPVd9O5MPA1tkkgS3YamkNjJGacFzTr6Ok6/exec"
+  <iframe id="central"
           allow="clipboard-write; camera; microphone; geolocation"
           title="Perpol Forms"></iframe>
+  <script>
+    // A chave da Central NÃO fica aqui (repositório público).
+    // Ela vem do link salvo na Tela de Início: .../perpol-forms/?k=CHAVE
+    var BASE = 'https://script.google.com/macros/s/AKfycbzoUaeQu65-OU7eLgikgui96t0b4QJ79nPVd9O5MPA1tkkgS3YamkNjJGacFzTr6Ok6/exec';
+    var k = new URLSearchParams(location.search).get('k');
+    try {
+      if (k) localStorage.setItem('perpolFormsK', k);
+      else k = localStorage.getItem('perpolFormsK');
+    } catch (e) {}
+    document.getElementById('central').src = BASE + (k ? '?k=' + encodeURIComponent(k) : '');
+  </script>
 </body>
 </html>
