@@ -182,13 +182,16 @@ body{padding-top:env(safe-area-inset-top)}
       <div id="nPasso1" style="display:flex; flex-direction:column; gap:14px">
         <span class="l">Qual briefing?</span>
         <div class="tipos" role="radiogroup" aria-label="Tipo de briefing">
-          <input type="radio" name="nTipo" id="tA" value="assessoria" checked><label for="tA"><b>Assessoria</b><span>Novos clientes interessados na assessoria</span></label>
+          <input type="radio" name="nTipo" id="tA" value="assessoria"><label for="tA"><b>Assessoria</b><span>Diagnóstico para novos clientes interessados na assessoria</span></label>
           <input type="radio" name="nTipo" id="tS" value="social"><label for="tS"><b>Social media</b><span>Clientes que fecharam o pacote de social media</span></label>
         </div>
+        <p class="err" id="nErroTipo" hidden>Escolha o tipo de briefing.</p>
+        <div id="nNome" style="display:none; flex-direction:column; gap:14px">
         <label class="l" for="nCliente">Nome do cliente</label>
-        <input type="text" id="nCliente" placeholder="Ex.: Fort Clean">
+        <input type="text" id="nCliente" placeholder="Ex.: Ana Souza" enterkeyhint="go">
         <p class="err" id="nErro" hidden></p>
         <div class="actions"><button type="button" class="btn btn-p" id="bGerar">Gerar link</button></div>
+        </div>
       </div>
       <div class="box" id="nPasso2" hidden>
         <p>Link de <b id="nNome" style="color:var(--ink)"></b>. Envie para o cliente:</p>
@@ -309,14 +312,22 @@ $('bAtualizar').addEventListener('click', () => carregar());
 $('grid').addEventListener('click', e => { const b = e.target.closest('.client'); if (b) abrir(b.dataset.id); });
 setInterval(() => { if (senha && !views.lista.hidden && !document.hidden) carregar(true); }, 60000);
 document.addEventListener('click', e => { if (e.target.closest('[data-voltar]')) { atual = null; ver('lista'); render(); } });
-function abrirNovo(){ $('tA').checked = true; $('nPasso1').hidden = false; $('nPasso2').hidden = true; $('nCliente').value = ''; $('nErro').hidden = true; ver('novo'); $('nCliente').focus(); }
+function abrirNovo(){ document.querySelectorAll('input[name=nTipo]').forEach(r => r.checked = false); $('nNome').style.display = 'none'; $('nErroTipo').hidden = true; $('nPasso1').hidden = false; $('nPasso2').hidden = true; $('nCliente').value = ''; $('nErro').hidden = true; ver('novo'); }
+document.querySelectorAll('input[name=nTipo]').forEach(r => r.addEventListener('change', () => {
+  $('nErroTipo').hidden = true;
+  $('nNome').style.display = 'flex';
+  $('nCliente').focus();
+  $('nNome').scrollIntoView({ block: 'center', behavior: 'smooth' });
+}));
 [$('bNovo'), $('bNovo2')].forEach(b => b.addEventListener('click', abrirNovo));
 $('bGerar').addEventListener('click', async () => {
   const nome = $('nCliente').value.trim();
   if (!nome){ $('nErro').hidden = false; $('nErro').textContent = 'Digite o nome do cliente.'; $('nCliente').focus(); return; }
   $('bGerar').disabled = true; $('bGerar').textContent = 'Gerando…';
   try {
-    const tipo = document.querySelector('input[name=nTipo]:checked').value;
+    const marcado = document.querySelector('input[name=nTipo]:checked');
+    if (!marcado){ $('nErroTipo').hidden = false; $('bGerar').disabled = false; $('bGerar').textContent = 'Gerar link'; return; }
+    const tipo = marcado.value;
     const r = await call('novoForm', senha, nome, tipo);
     $('nNome').textContent = nome; $('nLink').value = r.link;
     $('bZap').href = 'https://wa.me/?text=' + encodeURIComponent(msgZap('', r.link));
